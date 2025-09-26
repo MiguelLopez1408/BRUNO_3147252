@@ -8,9 +8,11 @@ export class CarsController {
   constructor(private readonly carsService: CarsService) {}
 
   @Post()
-  create(@Body() createCarDto: CreateCarDto) {
-    return `aqui se van a registrar los carros` }
-
+  create(@Body() carDto: CreateCarDto) {
+    return this. 
+            carsService.create(carDto);
+  }
+    
   @Get()
   findAll() {
     return "aqui se van a " +

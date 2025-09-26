@@ -1,11 +1,21 @@
+
 import { Injectable } from '@nestjs/common';
 import { CreateCarDto } from './dto/create-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class CarsService {
-  create(createCarDto: CreateCarDto) {
-    return 'This action adds a new car';
+
+  constructor(private prismaService: PrismaService) {}
+  create(carDto: CreateCarDto) {
+    return this.prismaService.carros.create({data: {
+      modelo: carDto.modelo,
+      fecha_fabricacion: new Date(carDto.fecha_fabricacion),
+      disponible: carDto.disponible,
+      precio: carDto.precio,
+      marcaId: carDto.marcaId
+    }});
   }
 
   findAll() {
